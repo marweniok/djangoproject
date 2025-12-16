@@ -1,0 +1,199 @@
+{% extends 'front/base.html' %}
+{% load static %}
+{% block title %} {{seo.meta_title}} - {{seo.meta_description}} {% endblock title %}
+{% block title1 %} {{seo.meta_title}} - {{seo_settings.meta_title}} {% endblock title1 %}
+{% block title2 %} {{seo.meta_title}} - {{seo_settings.meta_title}} {% endblock title2 %}
+{% block content %}
+
+<main class="creasoft-wrap">
+
+    <div class="line_wrap">
+        <div class="line_item"></div>
+        <div class="line_item"></div>
+        <div class="line_item"></div>
+        <div class="line_item"></div>
+        <div class="line_item"></div>
+    </div>
+        <section class="breadcrumbs">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="breadcrumb-wrapper">
+                            <div class="breadcrumb-cnt">
+                                <h1>About us</h1>
+                                <span><a href="{% url "homePageFront" %}">Home</a><i class="bi bi-arrow-right"></i>About us</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+{% if aboutpage %}
+        <section class="why-choose sec-mar wow animate fadeIn" data-wow-delay="200ms" data-wow-duration="1500ms">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="why-choose-left">
+                            {% if aboutpage.image1 %}
+                                <div class="choose-banner1">
+                                    <img src="{{ aboutpage.image1.url }}" alt>
+                                </div>
+                            {% endif %}
+                            <div class="choose-banner2">
+                                {% if aboutpage.image2 %}
+                                    <img src="{{ aboutpage.image2.url }}" alt>
+                                {% endif %}
+                                {% if aboutpage.image3 %}
+                                    <img src="{{ aboutpage.image3.url }}" alt>
+                                {% endif %}
+                            </div>
+                            {% if aboutpage.years_of_experience %}
+                                <div class="years">
+                                    <h5>{{ aboutpage.years_of_experience }}</h5>
+                                    <span>Years</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="why-choose-right">
+                            <div class="sec-title layout2">
+                                {% if aboutpage.subtitle %}
+                                    <span>{{ aboutpage.subtitle }}</span>
+                                {% endif %}
+                                {% if aboutpage.title %}
+                                    <h2>{{ aboutpage.title }}</h2>
+                                {% endif %}
+                            </div>
+                            <div class="counter-boxes">
+                                {% for fact in funfact|slice:":3" %}
+                                    <div class="count-box">
+                                        <span class="">{% if fact.count %}{{ fact.count }}{% endif %}</span><sup>{% if fact.count_after %}{{ fact.count_after }}{% endif %}</sup>
+                                        {% if fact.title %}
+                                            <h5>{{ fact.title }}</h5>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% if aboutpage.description %}
+                                <p>{{ aboutpage.description|safe }}</p>
+                            {% endif %}
+                            <div class="buttons-group">
+                                {% if aboutpage.feature1 %}
+                                    <span>{{ aboutpage.feature1 }}</span>
+                                {% endif %}
+                                {% if aboutpage.feature2 %}
+                                    <span>{{ aboutpage.feature2 }}</span>
+                                {% endif %}
+                                {% if aboutpage.feature3 %}
+                                    <span>{{ aboutpage.feature3 }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+        <!--====================== About Section ======================-->
+    
+
+
+        <!--====================== Funfact Section ======================-->
+
+        <!--====================== Team Section ======================-->
+        {% if teams %}
+        <section class="our-team sec-mar">
+            <div class="container">
+                <div class="title-wrap wow animate fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                    <div class="sec-title">
+                        <span>Our Team</span>
+                        <h2>Meet Our Team</h2>
+                    </div>
+                </div>
+                <div class="swiper team-slider">
+                    <div class="swiper-wrapper">
+                        {% for team in teams %}
+                            <div class="swiper-slide wow animate fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                                <div class="single-team layout2">
+                                    <div class="member-img">
+                                        {% if team.image %}
+                                        <img src="{{ team.image.url }}" alt>
+                                        {% endif %}
+                                        <svg width="185" height="299" viewBox="0 0 167 269" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M4.25412 0.814453C1.68125 2.62384 0 5.61553 0 8.99991V269H167C167 269 47 269 66.5 112.171C75.5581 39.3209 20.2679 8.22409 4.25412 0.814453Z"
+                                                fill="#191A1C" />
+                                        </svg>
+                                        <ul class="team-social">
+                                            {% if team.instagram %}
+                                            <li><a href="{{ team.instagram }}"><i class="fab fa-instagram"></i></a>
+                                            </li>
+                                            {% endif %}
+                                            {% if team.facebook %}
+                                            <li><a href="{{ team.facebook }}"><i class="fab fa-facebook-f"></i></a>
+                                            </li>
+                                            {% endif %}
+                                            {% if team.linkedin %}
+                                            <li><a href="{{ team.linkedin }}"><i class="fab fa-linkedin"></i></a></li>
+                                            {% endif %}
+                                            {% if team.whatsapp %}
+                                            <li><a href="https://wa.me/{{ team.whatsapp }}"><i class="fab fa-whatsapp"></i></a></li>
+                                            {% endif %}
+                                        </ul>
+                                    </div>
+                                    <div class="team-inner">
+                                        <h4>{{ team.name }}</h4>
+                                        <span class="text-light">{{ team.position }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!--====================== Testimoials Section ======================-->
+
+        <!--====================== Blog Section ======================-->
+
+        {% if blogs %}
+        <section class="blog-area mt-5">
+            <div class="container">
+                <div class="title-wrap wow animate fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                    <div class="sec-title">
+                        <span>All Blog</span>
+                        <h2>Latest Post</h2>
+                    </div>
+                </div>
+                <div class="row gy-4">
+                    {% for blog in blogs|slice:":3" %}
+                        <div class="col-md-6 col-lg-4 wow animate fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                            <div class="single-blog">
+                                <div class="blog-thumb">
+                                    <a href="{% url "blogDetails" blog.slug %}"><img src="{{ blog.getTHumb }}" alt></a>
+                                    <div class="tag">
+                                        <a href="{% url "blogsByCategory" blog.category.slug %}">{{ blog.category }}</a>
+                                    </div>
+                                </div>
+                                <div class="blog-inner">
+                                    <div class="author-date">
+                                        <a href="#">By, {{ blog.author }}</a>
+                                        <a href="#">{{ blog.created_at }}</a>
+                                    </div>
+                                    <h4><a href="{% url "blogDetails" blog.slug %}">{{ blog.title }}</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+</section>
+{% endif %}
+
+{% endblock %}
